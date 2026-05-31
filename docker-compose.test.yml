@@ -1,0 +1,101 @@
+# docker-compose.test.yml
+#
+# Two ways to use this file:
+#
+# ── Scenario A: push metrics from an existing local results.json ──────────────
+#
+#   1. Run Playwright tests locally first (generates sampleapp-e2e/results.json):
+#        cd sampleapp-e2e
+#        PLAYWRIGHT_HTML_OPEN=never npx playwright test
+#
+#   2. Start LGTM and push metrics:
+#        docker compose -f docker-compose.test.yml up --build --abort-on-container-exit
+#
+#   3. Open Grafana: http://localhost:3000
+#        Explore → select "mimir" datasource → query web_vitals_ttfb, synthetic_check_passed, etc.
+#
+# ── Scenario B: full end-to-end pipeline (Playwright → exporter) ─────────────
+#
+#   1. Start LGTM in the background, then run the full pipeline:
+#        docker compose -f docker-compose.test.yml --profile e2e up --build --abort-on-container-exit
+#
+#   The `playwright` service connects to Browserless, runs the test suite, writes
+#   results.json to a shared volume, then the exporter picks it up automatically.
+
+services:
+
+  # ── Grafana LGTM stack ──────────────────────────────────────────────────────
+  lgtm:
+    image: grafana/otel-lgtm:latest
+    ports:
+      - "3000:3000"   # Grafana UI
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_AUTH_DISABLE_LOGIN_FORM=true
+    volumes:
+      - lgtm_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health | grep -q ok || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # ── Browserless Chromium (Scenario B only) ──────────────────────────────────
+  browserless:
+    image: ghcr.io/browserless/chromium:latest
+    profiles: ["e2e"]
+    environment:
+      - CONCURRENT=5
+      - TIMEOUT=60000
+
+  # ── Playwright tests (Scenario B only) ─────────────────────────────────────
+  # Mounts the full workspace, installs deps, runs tests, writes results.json
+  # to the shared `reports` volume. The exporter starts after this exits.
+  playwright:
+    image: node:22-alpine
+    profiles: ["e2e"]
+    working_dir: /workspace
+    volumes:
+      - ./sampleapp-e2e/:/workspace
+      - reports:/workspace/test-results
+      - reports-outputs:/workspace/test-outputs
+    environment:
+      - BASE_URL=${BASE_URL:-https://sosh.fr}
+      - PW_TEST_CONNECT_WS_ENDPOINT=ws://browserless:3000/chromium/playwright
+      - PLAYWRIGHT_HTML_OPEN=never
+      - PLAYWRIGHT_LIST_PRINT_STEPS=true
+      - PLAYWRIGHT_HTML_OUTPUT_DIR=/workspace/test-outputs/html
+      - PLAYWRIGHT_JSON_OUTPUT_FILE=/workspace/test-outputs/results.json
+    entrypoint: ["sh", "-c"]
+    command: 
+      - "npm ci && npx playwright test --reporter=html,json && sleep 10000"
+    depends_on:
+      - browserless
+    restart: "no"
+
+  # ── LGTM Exporter (Scenario B: reads from shared volume) ───────────────────
+  exporter-e2e:
+    build:
+      context: lgtm-exporter
+      dockerfile: Dockerfile
+    profiles: ["e2e"]
+    volumes:
+      - reports-outputs:/reports
+    environment:
+      - PLAYWRIGHT_JSON_REPORT=/reports/results.json
+      - LGTM_ENDPOINT=http://lgtm:4318
+      - LABELS={"env":"local","app":"sosh-fr"}
+    depends_on:
+      lgtm:
+        condition: service_healthy
+      playwright:
+        condition: service_completed_successfully
+    restart: "no"
+
+volumes:
+  lgtm_data:
+  reports:

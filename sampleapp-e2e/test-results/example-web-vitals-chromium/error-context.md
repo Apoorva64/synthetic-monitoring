@@ -1,0 +1,795 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: example.spec.ts >> web vitals
+- Location: src/example.spec.ts:9:5
+
+# Error details
+
+```
+Error: CLS 0.1809 (max 0.1)
+
+expect(received).toBeLessThanOrEqual(expected)
+
+Expected: <= 0.1
+Received:    0.1809088898102443
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner:
+    - link "Aller au contenu" [ref=e3] [cursor=pointer]:
+      - /url: "#o-content-anchor"
+  - dialog "Bienvenue chez Sosh Gestion du consentement" [ref=e6]:
+    - document [active] [ref=e7]:
+      - button "Continuer sans accepter" [ref=e8] [cursor=pointer]: Continuer sans accepter →
+      - generic [ref=e12]:
+        - generic [ref=e13]: Bienvenue sur Sosh
+        - generic [ref=e14]:
+          - paragraph [ref=e15]:
+            - text: Avec votre consentement, sur Sosh.fr, Orange et ses
+            - link "286 partenaires" [ref=e16] [cursor=pointer]:
+              - /url: javascript:Didomi.preferences.show('vendors')
+            - text: "peuvent utiliser des cookies ou équivalent pour stocker et/ou accéder à des informations sur votre équipement afin notamment de collecter ou traiter des données personnelles telles que : données de navigation (comme les pages consultées et vos usages TV), identifiants (comme l’adresse IP, identifiants de contrats, identifiants mobiles publicitaires ou l’IMEI)... Les traitements de certains partenaires reposent sur leurs intérêts légitimes, vous pouvez vous y opposer en cliquant sur « Personnaliser vos choix »."
+          - paragraph [ref=e17]:
+            - text: "Ces données sont traitées par Orange et/ou ses partenaires aux fins suivantes :"
+            - text: "- Contenus et publicités personnalisés sur supports digitaux (services, programmes TV, offres et publicités adaptées à vos centres d’intérêt sur internet, application mobile ou interface TV) ou par communication directe (e-mail, SMS, téléphone, point de vente…), mesure de performance du contenu et des publicités, données d’audience et développement de produit."
+            - text: "- Mesure d’audience des publicités et des contenus, y compris pour les e-mails et SMS qui vous sont adressés."
+          - paragraph [ref=e18]: Si vous êtes connecté avec un compte Sosh et sous réserve des choix exprimés par ailleurs, les informations traitées pourront être associées avec celles collectées sur vos autres appareils et enrichies des données client de vos contrats et de ceux de votre foyer. Vos données pourront également enrichir ou être enrichies avec des données collectées par nos partenaires.
+          - paragraph [ref=e19]:
+            - text: Vos choix seront appliqués sur certains de nos sites et applications ainsi que pour les e-mails et SMS qui vous sont adressés. Pour en savoir plus, vous pouvez consulter notre politique «
+            - link "cookie" [ref=e20] [cursor=pointer]:
+              - /url: https://www.sosh.fr/politique-des-cookies
+            - text: ».
+            - text: Vous pouvez modifier votre consentement à tout moment en cliquant sur « Gestion cookies » en bas de page web ou depuis le menu de votre application.
+      - generic [ref=e21]:
+        - 'button "Tout accepter: Accepter notre traitement des données et fermer" [ref=e22] [cursor=pointer]': Tout accepter
+        - 'button "Personnaliser vos choix: Configurer vos consentements" [ref=e23] [cursor=pointer]': Personnaliser vos choix
+  - banner [ref=e24]:
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - link "Retour à l'accueil Sosh" [ref=e28] [cursor=pointer]:
+          - /url: https://www.sosh.fr/
+          - img "Retour à l'accueil Sosh" [ref=e29]
+        - generic [ref=e30]:
+          - link " Suivi de commande" [ref=e31] [cursor=pointer]:
+            - /url: https://suivi.sosh.fr/
+            - text: 
+            - generic [ref=e32]: Suivi de commande
+          - link " Aide et contact" [ref=e33] [cursor=pointer]:
+            - /url: https://assistance.sosh.fr/
+            - text: 
+            - generic [ref=e34]: Aide et contact
+          - button " Client Sosh ? Identifiez-vous" [ref=e36] [cursor=pointer]:
+            - generic [ref=e37]: 
+            - generic [ref=e38]:
+              - generic [ref=e39]: Client Sosh ?
+              - generic [ref=e40]: Identifiez-vous
+      - navigation [ref=e41]:
+        - generic [ref=e42]:
+          - list [ref=e43]:
+            - listitem [ref=e44]:
+              - button "Forfaits mobile" [ref=e45] [cursor=pointer]:
+                - generic [ref=e46]: Forfaits mobile
+              - list:
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+            - listitem [ref=e47]:
+              - button "Boîte Internet" [ref=e48] [cursor=pointer]:
+                - generic [ref=e49]: Boîte Internet
+              - list:
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+            - listitem [ref=e50]:
+              - button "Boîte Internet et Mobile" [ref=e51] [cursor=pointer]:
+                - generic [ref=e52]: Boîte Internet et Mobile
+              - list:
+                - listitem
+                - listitem
+            - listitem [ref=e53]:
+              - button "Téléphones" [ref=e54] [cursor=pointer]:
+                - generic [ref=e55]: Téléphones
+              - list:
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+            - listitem [ref=e56]:
+              - button "Bons plans" [ref=e57] [cursor=pointer]:
+                - generic [ref=e58]: Bons plans
+              - list:
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+            - listitem [ref=e59]:
+              - button "Espace client" [ref=e60] [cursor=pointer]:
+                - generic [ref=e61]: Espace client
+              - list:
+                - listitem
+                - listitem
+            - listitem [ref=e62]:
+              - button "Communauté" [ref=e63] [cursor=pointer]:
+                - generic [ref=e64]: Communauté
+              - list:
+                - listitem
+            - listitem [ref=e65]:
+              - button "Moments de vie" [ref=e66] [cursor=pointer]:
+                - generic [ref=e67]: Moments de vie
+              - list:
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+                - listitem
+          - link "Journées Maison Protégée " [ref=e69] [cursor=pointer]:
+            - /url: https://communaute.sosh.fr/t5/News/Offre-Orange-Maison-Prot%C3%A9g%C3%A9e/ba-p/2782026
+            - generic [ref=e70]:
+              - text: Journées Maison Protégée
+              - generic: 
+  - main [ref=e71]:
+    - 'heading "Sosh sans engagement: Forfaits mobiles, Internet Fibre et téléphones mobiles" [level=1] [ref=e73]'
+    - generic [ref=e78]:
+      - heading "L'actualité des offres, produits et services" [level=2] [ref=e79]
+      - generic [ref=e81]:
+        - generic [ref=e82]:
+          - list [ref=e83]:
+            - listitem [ref=e84]:
+              - link "Nouveauté Sosh Boost Fibre 26,99€/mois* La fibre ultra rapide et c'est tout. Jusqu'à 8 Gbit/s + wifi 7" [ref=e85] [cursor=pointer]:
+                - /url: https://shop.sosh.fr/box-internet
+                - img "Nouveauté Sosh Boost Fibre 26,99€/mois* La fibre ultra rapide et c'est tout. Jusqu'à 8 Gbit/s + wifi 7" [ref=e88]
+              - generic [ref=e89]:
+                - paragraph [ref=e92]: Sous conditions d’éligibilité
+                - button "Conditions " [ref=e93] [cursor=pointer]:
+                  - generic [ref=e94]: Conditions
+                  - generic [ref=e95]: 
+            - listitem [ref=e96]:
+              - link "Forfait Voyage 200Go 5G +40Go depuis 135 destinations 15,99€ par mois sans engagement sur Orange réseau mobile n°1" [ref=e97] [cursor=pointer]:
+                - /url: https://shop.sosh.fr/mobile/forfait-voyage-200go-5g
+                - img "Forfait Voyage 200Go 5G +40Go depuis 135 destinations 15,99€ par mois sans engagement sur Orange réseau mobile n°1" [ref=e100]
+              - generic [ref=e101]:
+                - generic [ref=e103]:
+                  - generic [ref=e104]: Kit mains-libres recommandé
+                  - paragraph [ref=e105]:
+                    - generic [ref=e106]:
+                      - text: "*Rapport ARCEP 2025. Offre soumise à conditions et valable en métropole pour toute nouvelle souscription. Conditions sur"
+                      - link [ref=e107] [cursor=pointer]:
+                        - /url: https://sosh.fr
+                        - text: sosh.fr
+                - button "Conditions " [ref=e108] [cursor=pointer]:
+                  - generic [ref=e109]: Conditions
+                  - generic [ref=e110]: 
+            - listitem [ref=e111]:
+              - link "Promo jusqu'au 10 juin 2026 Fête des mères, foncez ! Jusqu'à 500€ de remise immédiate + jusqu’à 150€ de bonus reprise" [ref=e112] [cursor=pointer]:
+                - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone?segment=bonsplans
+                - img "Promo jusqu'au 10 juin 2026 Fête des mères, foncez ! Jusqu'à 500€ de remise immédiate + jusqu’à 150€ de bonus reprise" [ref=e115]
+              - generic [ref=e116]:
+                - generic [ref=e118]:
+                  - generic [ref=e119]: "Samsung Galaxy S26 5G+ DAS tête : 1,214 W/kg, tronc : 1,103 W/kg, membres : 2,97 W/kg, Xiaomi Redmi Note 15 Pro DAS tête : 0,949 W/kg, tronc : 0,997 W/kg, membres : 2,586 W/kg, iPhone 14 reconditionné DAS tête : 0,98 W/kg, tronc : 0,98 W/kg, membres : 2,98 W/kg"
+                  - paragraph [ref=e120]:
+                    - generic [ref=e125]: (1) Offre soumise à conditions valable en France métropolitaine réservée aux particuliers, pour l'acquisition d'un forfait Sosh mobile ou les déjà clients Sosh Mobile sur le Samsung Galaxy Z Fold7 5G+ (2) Nous vous rachetons votre ancien mobile (ayant une valeur minimum de 10€ après diagnostic), après votre commande de smartphone sur sosh.fr
+                - button "DAS et conditions " [ref=e126] [cursor=pointer]:
+                  - generic [ref=e127]: DAS et conditions
+                  - generic [ref=e128]: 
+            - listitem [ref=e129]:
+              - link "Bon plan jusqu'au 10 juin 2026 iPhone Air, le plus fin des iPhone, jusqu’à 300€ de remise immédiate, pour tous clients ou non" [ref=e130] [cursor=pointer]:
+                - /url: https://www.sosh.fr/nouveautes/nouvel-iphone/
+                - generic [ref=e131]:
+                  - generic:
+                    - img "Bon plan jusqu'au 10 juin 2026 iPhone Air, le plus fin des iPhone, jusqu’à 300€ de remise immédiate, pour tous clients ou non"
+              - generic [ref=e132]:
+                - generic [ref=e134]:
+                  - generic [ref=e135]: "DAS tête : 1,49 W/kg, tronc : 1,49 W/kg, membres : 1,49 W/kg"
+                  - paragraph [ref=e136]: Offre valable pour toute souscription à un forfait Sosh mobile ou pour nos déjà clients Sosh mobile.
+                - button "DAS et conditions " [ref=e137] [cursor=pointer]:
+                  - generic [ref=e138]: DAS et conditions
+                  - generic [ref=e139]: 
+          - button [ref=e140] [cursor=pointer]:
+            - img
+            - text: 
+          - button [ref=e141] [cursor=pointer]:
+            - img
+            - text: 
+        - button "Mettre en pause le défilement" [ref=e143] [cursor=pointer]:
+          - generic [ref=e144]: 
+          - generic: Pause
+      - generic [ref=e150]:
+        - generic [ref=e153]:
+          - heading "Duos Forfait Mobile + internet Fibre" [level=3] [ref=e154]
+          - link "Duos forfait mobile + internet Fibre à prix Sosh !" [ref=e155] [cursor=pointer]:
+            - /url: https://shop.sosh.fr/internet-mobile
+            - text: Découvrir 
+        - generic [ref=e158]:
+          - heading "Besoin d'un téléphone ?" [level=3] [ref=e159]
+          - link "Choisir un téléphone" [ref=e160] [cursor=pointer]:
+            - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone/?MCO=SOH&doNotTryToAuthenticateAgain=true
+            - text: Choisir 
+    - generic [ref=e166]:
+      - heading "Nos forfaits mobile sans engagement" [level=2] [ref=e169]
+      - generic [ref=e171]:
+        - generic [ref=e174]:
+          - generic [ref=e175]:
+            - heading "Forfait Sosh 130Go" [level=3] [ref=e177]:
+              - strong [ref=e178]: Forfait Sosh
+              - text: 130Go
+            - list [ref=e180]:
+              - listitem [ref=e181]:
+                - generic [ref=e182]: 
+                - text: 30Go depuis la zone Europe
+              - listitem [ref=e183]:
+                - generic [ref=e184]: 
+                - text: Qualité du réseau 4G Orange
+          - generic [ref=e185]:
+            - generic [ref=e188]:
+              - generic [ref=e189]: 12 euros et 99 centimes par mois
+              - paragraph [ref=e190]:
+                - generic [ref=e191]: "12"
+                - generic [ref=e192]: ",99€"
+                - generic [ref=e193]: /mois
+            - generic [ref=e194]:
+              - link "Voir le détail Forfait Sosh 130 Go" [ref=e195] [cursor=pointer]:
+                - /url: https://shop.sosh.fr/mobile/forfait-130go
+                - text: Voir le détail 
+              - text: 
+        - generic [ref=e198]:
+          - generic [ref=e199]:
+            - heading "Forfait Voyage Sosh 5G 200Go" [level=3] [ref=e201]:
+              - strong [ref=e202]: Forfait Voyage Sosh 5G
+              - text: 200Go
+            - list [ref=e204]:
+              - listitem [ref=e205]:
+                - generic [ref=e206]: 
+                - text: 40Go depuis 135 destinations
+              - listitem [ref=e207]:
+                - generic [ref=e208]: 
+                - text: Qualité du réseau 5G Orange
+          - generic [ref=e209]:
+            - generic [ref=e212]:
+              - generic [ref=e213]: 15 euros et 99 centimes par mois
+              - paragraph [ref=e214]:
+                - generic [ref=e215]: "15"
+                - generic [ref=e216]: ",99€"
+                - generic [ref=e217]: /mois
+            - generic [ref=e218]:
+              - link "Voir le détail Forfait Voyage Sosh 5G 200 Go" [ref=e219] [cursor=pointer]:
+                - /url: https://shop.sosh.fr/mobile/forfait-voyage-200go-5g
+                - text: Voir le détail 
+              - text: 
+      - generic [ref=e224]:
+        - generic [ref=e225]:
+          - heading "Tous nos forfaits mobile sans engagement" [level=3] [ref=e226]
+          - generic [ref=e227]: Simple, pour tous, avec la qualité du réseau Orange
+        - link "Tous nos forfaits mobile sans engagement Simple, pour tous, avec la qualité du réseau Orange à partir de 1 euros et 99 centimes par mois " [ref=e229] [cursor=pointer]:
+          - /url: https://shop.sosh.fr/mobile/forfaits-mobiles?MCO=OFR&doNotTryToAuthenticateAgain=true
+          - generic [ref=e230]: Tous nos forfaits mobile sans engagement Simple, pour tous, avec la qualité du réseau Orange
+          - generic [ref=e231]:
+            - generic [ref=e232]: à partir de 1 euros et 99 centimes par mois
+            - paragraph [ref=e233]:
+              - generic [ref=e234]: à partir de
+              - generic [ref=e235]: "1"
+              - generic [ref=e236]: ",99€"
+              - generic [ref=e237]: /mois
+          - generic [ref=e238]: 
+    - generic [ref=e244]:
+      - heading "Toutes nos offres Internet Fibre sans engagement" [level=2] [ref=e247]
+      - generic [ref=e250]:
+        - generic [ref=e251]:
+          - 'heading "La Fibre Sosh : Choisissez votre débit, toujours à petit prix !" [level=3] [ref=e252]'
+          - generic [ref=e253]: Rester connecté en toute liberté avec nos offres ultra rapide Fibre sur le réseau Orange.
+        - 'link "La Fibre Sosh : Choisissez votre débit, toujours à petit prix ! Rester connecté en toute liberté avec nos offres ultra rapide Fibre sur le réseau Orange. à partir de 24 euros et 99 centimes par mois " [ref=e255] [cursor=pointer]':
+          - /url: https://shop.sosh.fr/box-internet?MCO=OFR&doNotTryToAuthenticateAgain=true#XDSL
+          - generic [ref=e256]: "La Fibre Sosh : Choisissez votre débit, toujours à petit prix ! Rester connecté en toute liberté avec nos offres ultra rapide Fibre sur le réseau Orange."
+          - generic [ref=e257]:
+            - generic [ref=e258]: à partir de 24 euros et 99 centimes par mois
+            - paragraph [ref=e259]:
+              - generic [ref=e260]: à partir de
+              - generic [ref=e261]: "24"
+              - generic [ref=e262]: ",99€"
+              - generic [ref=e263]: /mois
+          - generic [ref=e264]: 
+    - generic [ref=e268]:
+      - heading "Il vous faut un téléphone ?" [level=2] [ref=e272]
+      - navigation [ref=e274]:
+        - tablist [ref=e275]:
+          - tab "Découvrez notre sélection de mobiles 5G en promotion" [selected] [ref=e276] [cursor=pointer]: Bons plans 5G
+          - tab "Découvrez les nouveaux smartphones" [ref=e277] [cursor=pointer]: Nouveautés
+          - tab "Découvrez les nouveaux smartphones premium" [ref=e278] [cursor=pointer]: Premium
+      - generic [ref=e279]:
+        - tabpanel "Découvrez notre sélection de mobiles 5G en promotion" [ref=e280]:
+          - generic [ref=e281]:
+            - list [ref=e282]:
+              - listitem [ref=e283]:
+                - generic [ref=e284]:
+                  - strong [ref=e286]: Promotion
+                  - img "Apple iPhone 17 5G+" [ref=e288]
+                  - generic [ref=e289]:
+                    - link "Apple iPhone 17 5G+ 256 Go" [ref=e290] [cursor=pointer]:
+                      - /url: https://shop.sosh.fr/mobile/details/apple-iphone-17-brume-256go
+                      - heading "Apple iPhone 17 5G+ 256 Go" [level=3] [ref=e291]:
+                        - generic [ref=e292]: Apple
+                        - strong [ref=e293]: iPhone 17 5G+
+                        - generic [ref=e295]: 256 Go
+                    - generic [ref=e298]:
+                      - deletion [ref=e300]: 969€
+                      - generic [ref=e302]: 949€
+                    - button "DAS" [ref=e304] [cursor=pointer]:
+                      - generic [ref=e305]: 
+                      - strong [ref=e306]: DAS
+              - listitem [ref=e307]:
+                - generic [ref=e308]:
+                  - strong [ref=e310]: 50€ remboursés en différé
+                  - img "Google Pixel 10 Pro XL 5G+" [ref=e312]
+                  - generic [ref=e313]:
+                    - link "Google Pixel 10 Pro XL 5G+ 256 Go" [ref=e314] [cursor=pointer]:
+                      - /url: https://shop.sosh.fr/mobile/details/google-pixel-10-pro-xl-gris-256go-avec-gemini
+                      - heading "Google Pixel 10 Pro XL 5G+ 256 Go" [level=3] [ref=e315]:
+                        - generic [ref=e316]: Google
+                        - strong [ref=e317]: Pixel 10 Pro XL 5G+
+                        - generic [ref=e319]: 256 Go
+                    - generic [ref=e324]: 1099€
+                    - button "DAS" [ref=e326] [cursor=pointer]:
+                      - generic [ref=e327]: 
+                      - strong [ref=e328]: DAS
+              - listitem [ref=e329]:
+                - generic [ref=e330]:
+                  - img "Samsung Galaxy S25 5G+" [ref=e332]
+                  - generic [ref=e333]:
+                    - link "Samsung Galaxy S25 5G+ 128 Go" [ref=e334] [cursor=pointer]:
+                      - /url: https://shop.sosh.fr/mobile/details/samsung-galaxy-s25-noir-absolu-128go
+                      - heading "Samsung Galaxy S25 5G+ 128 Go" [level=3] [ref=e335]:
+                        - generic [ref=e336]: Samsung
+                        - strong [ref=e337]: Galaxy S25 5G+
+                        - generic [ref=e339]: 128 Go
+                    - generic [ref=e344]: 899€
+                    - button "DAS" [ref=e346] [cursor=pointer]:
+                      - generic [ref=e347]: 
+                      - strong [ref=e348]: DAS
+              - listitem [ref=e349]:
+                - generic [ref=e350]:
+                  - heading "Découvrir tous les téléphones de la sélection" [level=3] [ref=e353]
+                  - link "Tous nos mobiles sélectionnés pour vous" [ref=e355] [cursor=pointer]:
+                    - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone?segment=bonsplans5gsosh
+                    - text: Voir la sélection
+            - text: 
+            - button [ref=e356] [cursor=pointer]:
+              - img
+              - text: 
+        - text:          
+      - link "Boutique Téléphone Sosh.fr" [ref=e361] [cursor=pointer]:
+        - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone/?MCO=SOH&doNotTryToAuthenticateAgain=true
+        - text: Voir plus de téléphones
+    - generic [ref=e369]:
+      - generic [ref=e370]:
+        - heading "Vous en voulez plus ?" [level=2] [ref=e371]
+        - paragraph [ref=e372]: Sosh, c'est aussi des services, des accessoires et des conseils pour vos mobiles.
+        - link "infos et conseils Sosh" [ref=e374] [cursor=pointer]:
+          - /url: https://www.sosh.fr/infos-conseils
+      - generic [ref=e376]:
+        - generic [ref=e378]:
+          - generic [ref=e380]: 
+          - generic [ref=e381]:
+            - heading "Sans rien payer aujourd'hui, financez votre achat" [level=3] [ref=e382]
+            - paragraph [ref=e383]: Profitez du Financement Sur Mesure en 12, 24, 36 ou 48 fois, par carte bancaire, dès 200€ d'achat.
+            - link "Financez votre smartphone en plusieurs fois" [ref=e385] [cursor=pointer]:
+              - /url: https://www.sosh.fr/info/financement-en-ligne/
+              - text: Voir le détail 
+        - generic [ref=e387]:
+          - generic [ref=e389]: 
+          - generic [ref=e390]:
+            - heading "Les accessoires Sosh" [level=3] [ref=e391]
+            - paragraph [ref=e392]: Equipez votre mobile d'une protection ou d'un accessoire audio.
+            - link "Voir tous les accessoires Sosh" [ref=e394] [cursor=pointer]:
+              - /url: https://www.sosh.fr/accessoires/?MCO=OFR
+              - text: Voir tous les accessoires 
+        - generic [ref=e396]:
+          - generic [ref=e398]: 
+          - generic [ref=e399]:
+            - heading "Assurance Mobile exclu Web" [level=3] [ref=e400]
+            - paragraph [ref=e401]: Sosh répare très vite ou remplace sous 24h votre mobile volé, cassé, tombé dans l'eau...
+            - link "Voir le détail de l'Assurance Mobile exclu Web" [ref=e403] [cursor=pointer]:
+              - /url: https://www.sosh.fr/vitrine/assurance-mobile/
+              - text: Voir le détail 
+        - generic [ref=e405]:
+          - generic [ref=e407]: 
+          - generic [ref=e408]:
+            - heading "Sosh reprise" [level=3] [ref=e409]
+            - paragraph [ref=e410]: Faites reprendre votre ancien mobile pour obtenir une remise.
+            - link "Voir le détail de la reprise Sosh" [ref=e412] [cursor=pointer]:
+              - /url: https://www.sosh.fr/bon-plan-promo/reprise-telephone/
+              - text: Voir le détail 
+    - generic [ref=e414]:
+      - heading "Sosh c'est :" [level=2] [ref=e420]
+      - generic [ref=e424]:
+        - list [ref=e425]:
+          - listitem [ref=e426] [cursor=pointer]:
+            - generic [ref=e427]:
+              - generic [ref=e428]:
+                - heading "La Liberté" [level=3] [ref=e429]
+                - paragraph [ref=e430]:
+                  - text: Toutes nos offres sont sans engagement.
+                  - text: Même en promo.
+                - generic [ref=e431]: 
+              - generic [ref=e433]:
+                - text: Toutes les
+                - link "offres mobiles" [ref=e434]:
+                  - /url: https://shop.sosh.fr/mobile/forfaits-mobiles
+                - text: et
+                - link "internet" [ref=e435]:
+                  - /url: https://shop.sosh.fr/box-internet
+                - text: sont sans engagement.
+                - generic [ref=e436]: Même quand vous profitez d'une promo.
+                - generic [ref=e437]: Changez d'offre ou résiliez quand vous voulez.
+          - listitem [ref=e438] [cursor=pointer]:
+            - generic [ref=e439]:
+              - generic [ref=e440]:
+                - heading "La fiabilité" [level=3] [ref=e441]
+                - paragraph [ref=e442]:
+                  - text: Toutes nos offres vous permettent de bénéficier du réseau d'Orange.
+                  - text: Le meilleur des réseaux.
+                - generic [ref=e443]: 
+              - generic [ref=e445]:
+                - text: Pour la 15ème fois consécutive, Orange arrive en tête des réseaux mobiles de France
+                - link "selon l'ARCEP" [ref=e446]:
+                  - /url: https://reseaux.orange.fr/actualites/meilleur-reseau-mobile-france-15eme-fois.html
+                - text: .
+                - generic [ref=e447]:
+                  - text: Retrouvez également le meilleur débit pour votre logement grâce à
+                  - link "la Fibre et à l'ADSL/VDSL2." [ref=e448]:
+                    - /url: https://www.sosh.fr/fibre
+          - listitem [ref=e449] [cursor=pointer]:
+            - generic [ref=e450]:
+              - generic [ref=e451]:
+                - heading "L'autonomie" [level=3] [ref=e452]
+                - paragraph [ref=e453]:
+                  - text: Vous pouvez gérer vos offres
+                  - text: vous-même.
+                  - text: Et ce, partout, tout le temps.
+                - generic [ref=e454]: 
+              - generic [ref=e456]:
+                - text: Gérez vos offres en toute simplicité grâce à
+                - link "l'application MySosh" [ref=e457]:
+                  - /url: https://mysosh.sosh.fr/
+                - text: ou à
+                - link "votre page client dédiée." [ref=e458]:
+                  - /url: https://www.sosh.fr/client
+                - text: Et si vous le souhaitez, retrouvez la
+                - link "communauté des Soshers" [ref=e459]:
+                  - /url: https://communaute.sosh.fr/
+                - text: pour vous accompagner.
+          - button "L'écoute Un service client à votre écoute pour toutes vos questions commerciales ou techniques.  Nos conseillers vous répondent et vous conseillent 24h/24 et 7j/7 pour des questions techniques sur la ligne Internet, et pour toute autre demande du lundi au samedi de 8h à 22h (hors jours fériés)." [ref=e460] [cursor=pointer]:
+            - generic [ref=e461]:
+              - generic [ref=e462]:
+                - heading "L'écoute" [level=3] [ref=e463]
+                - paragraph [ref=e464]: Un service client à votre écoute pour toutes vos questions commerciales ou techniques.
+                - generic [ref=e465]: 
+              - generic [ref=e468]:
+                - text: Nos conseillers vous répondent et vous conseillent 24h/24 et 7j/7 pour des questions techniques sur la ligne Internet,
+                - text: et pour toute autre demande du lundi au samedi de 8h à 22h (hors jours fériés).
+        - button:
+          - img
+          - text: 
+        - button:
+          - img
+          - text: 
+    - generic [ref=e479]:
+      - generic [ref=e481]:
+        - heading "Besoin d'aide ?" [level=2] [ref=e483]
+        - generic [ref=e485]:
+          - generic [ref=e486]:
+            - heading "Dépannage et assistance, c'est 100% digital !" [level=3] [ref=e487]
+            - generic [ref=e488]:
+              - generic [ref=e489]: Que vous ayez égaré votre mobile ou que vous souhaitiez activer votre carte SIM, Sosh vous accompagne.
+              - link "Activer la carte SIM " [ref=e490] [cursor=pointer]:
+                - /url: https://assistance.sosh.fr/faq/forfait-sosh-activer-votre-carte-sim-et-ou-multi-sim_308401
+              - link "Dépanner Livebox, fixe, TV " [ref=e491] [cursor=pointer]:
+                - /url: https://tester-depanner-vos-services.orange.fr/?service=sosh
+              - link "Télécharger MySosh pour gérer votre offre " [ref=e492] [cursor=pointer]:
+                - /url: https://mysosh.sosh.fr/
+          - link "Accéder à l'assistance" [ref=e494] [cursor=pointer]:
+            - /url: https://assistance.sosh.fr/
+      - generic [ref=e497]:
+        - heading "La communauté Sosh" [level=2] [ref=e499]
+        - generic [ref=e501]:
+          - generic [ref=e502]:
+            - heading "Déjà plus de 840 000 membres, rejoignez-nous !" [level=3] [ref=e503]
+            - generic [ref=e504]:
+              - generic [ref=e505]: "La communauté Sosh, c'est :"
+              - list [ref=e506]:
+                - listitem [ref=e507]: Un forum d'entraide pour échanger,
+                - listitem [ref=e508]: Des news pour découvrir les dernières actus Sosh,
+                - listitem [ref=e509]: Un espace de co-construction.
+          - link "Découvrir" [ref=e511] [cursor=pointer]:
+            - /url: https://communaute.sosh.fr/
+    - generic [ref=e519]:
+      - heading "les engagements Sosh" [level=2] [ref=e521]
+      - link "les engagements sosh" [ref=e522] [cursor=pointer]:
+        - /url: https://www.sosh.fr/info/engagement-abonnement-internet-mobile/
+        - list [ref=e523]:
+          - listitem [ref=e524]:
+            - generic [ref=e525]: 
+            - generic [ref=e526]: Livraison sous 3 à 5 jours
+          - listitem [ref=e527]:
+            - generic [ref=e528]: 
+            - generic [ref=e529]: Paiement 100% sécurisé
+          - listitem [ref=e530]:
+            - generic [ref=e531]: 
+            - generic [ref=e532]: Droit de rétractation
+    - generic [ref=e536]:
+      - heading "Réseaux sociaux" [level=2] [ref=e538]
+      - paragraph [ref=e539]: "Retrouvez-nous sur :"
+      - list [ref=e540]:
+        - listitem [ref=e541]:
+          - link "Sosh sur Youtube (nouvelle fenêtre)" [ref=e542] [cursor=pointer]:
+            - /url: https://www.youtube.com/user/sosh
+            - img "Sosh sur Youtube (nouvelle fenêtre)"
+        - listitem [ref=e543]:
+          - link "Sosh sur Instagram (nouvelle fenêtre)" [ref=e544] [cursor=pointer]:
+            - /url: https://www.instagram.com/sosh_fr/
+            - img "Sosh sur Instagram (nouvelle fenêtre)"
+        - listitem [ref=e545]:
+          - link "Sosh sur Facebook (nouvelle fenêtre)" [ref=e546] [cursor=pointer]:
+            - /url: https://www.facebook.com/sosh
+            - img "Sosh sur Facebook (nouvelle fenêtre)"
+        - listitem [ref=e547]:
+          - link "Sosh sur X (nouvelle fenêtre)" [ref=e548] [cursor=pointer]:
+            - /url: https://twitter.com/Sosh_fr
+            - img "Sosh sur X (nouvelle fenêtre)"
+        - listitem [ref=e549]:
+          - link "Sosh sur TikTok (nouvelle fenêtre)" [ref=e550] [cursor=pointer]:
+            - /url: https://www.tiktok.com/@sosh_fr
+            - img "Sosh sur TikTok (nouvelle fenêtre)"
+    - generic [ref=e554]:
+      - heading "Plan de site" [level=2] [ref=e556]
+      - navigation [ref=e557]:
+        - list "Plan de site" [ref=e558]:
+          - listitem [ref=e559]:
+            - heading "Forfaits mobile" [level=3] [ref=e560]:
+              - strong [ref=e561]: Forfaits mobile
+            - list [ref=e562]:
+              - listitem [ref=e563]:
+                - link "Forfaits mobile" [ref=e564] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/mobile/forfaits-mobiles
+              - listitem [ref=e565]:
+                - link "Options mobile" [ref=e566] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/info/options/mobile/
+              - listitem [ref=e567]:
+                - link "International" [ref=e568] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/international
+          - listitem [ref=e569]:
+            - heading "Boîte Internet" [level=3] [ref=e570]:
+              - strong [ref=e571]: Boîte Internet
+            - list [ref=e572]:
+              - listitem [ref=e573]:
+                - link "Boîte Internet" [ref=e574] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/box-internet
+              - listitem [ref=e575]:
+                - link "Options" [ref=e576] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/info/options/internet-tv-fixe/gerer-offre-boite-sosh.php
+              - listitem [ref=e577]:
+                - link "TV" [ref=e578] [cursor=pointer]:
+                  - /url: https://tv.sosh.fr/
+              - listitem [ref=e579]:
+                - link "Les avantages de la fibre" [ref=e580] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/info/avantage-fibre-optique/
+          - listitem [ref=e581]:
+            - heading "Téléphones" [level=3] [ref=e582]:
+              - strong [ref=e583]: Téléphones
+            - list [ref=e584]:
+              - listitem [ref=e585]:
+                - link "Les mobiles" [ref=e586] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/mobile/achat-smartphones-mobiles
+              - listitem [ref=e587]:
+                - link "iPhone" [ref=e588] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone?segment=iphones
+              - listitem [ref=e589]:
+                - link "Samsung" [ref=e590] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone?=&brand=samsung
+              - listitem [ref=e591]:
+                - link "Xiaomi" [ref=e592] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone?&brand=xiaomi
+              - listitem [ref=e593]:
+                - link "Smartphones premium" [ref=e594] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone?segment=smartphonespremium
+              - listitem [ref=e595]:
+                - link "Petits prix" [ref=e596] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone?MCO=OFR&segment=smartphonespetitsprix
+              - listitem [ref=e597]:
+                - link "Reconditionnés" [ref=e598] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/bon-plan-promo/mobile-reconditionne/
+              - listitem [ref=e599]:
+                - link "Accessoires" [ref=e600] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/accessoires/
+              - listitem [ref=e601]:
+                - link "Smartphones ado pas cher" [ref=e602] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/mobile/choisir-un-smartphone?MCO=OFR&segment=smartphonespetitsprix
+          - listitem [ref=e603]:
+            - heading "Réseaux" [level=3] [ref=e604]:
+              - strong [ref=e605]: Réseaux
+            - list [ref=e606]:
+              - listitem [ref=e607]:
+                - link "Réseaux" [ref=e608] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/reseaux
+                  - text: Tous les réseaux
+              - listitem [ref=e609]:
+                - link "La Fibre Sosh" [ref=e610] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/fibre
+              - listitem [ref=e611]:
+                - link "ADSL" [ref=e612] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/reseaux-adsl
+              - listitem [ref=e613]:
+                - link "5G" [ref=e614] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/reseaux-5G
+              - listitem [ref=e615]:
+                - link "4G" [ref=e616] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/reseaux-4G
+              - listitem [ref=e617]:
+                - link "Wifi" [ref=e618] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/reseaux-wifi
+              - listitem [ref=e619]:
+                - link "Couverture Réseaux" [ref=e620] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/reseaux-couverture
+              - listitem [ref=e621]:
+                - link "Dico du réseau" [ref=e622] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/dico-sosh-reseau
+          - listitem [ref=e623]:
+            - heading "Bons plans" [level=3] [ref=e624]:
+              - strong [ref=e625]: Bons plans
+            - list [ref=e626]:
+              - listitem [ref=e627]:
+                - link "Tous les bons plans" [ref=e628] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/bon-plan
+              - listitem [ref=e629]:
+                - link "Offres de remboursement" [ref=e630] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/bon-plan-promo/coupon-remboursement/
+              - listitem [ref=e631]:
+                - link "Black Friday" [ref=e632] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/bon-plan-promo/black-friday/
+              - listitem [ref=e633]:
+                - link "Offres exclusives" [ref=e634] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/bon-plan-promo/vente-privee-exclusive-client/
+              - listitem [ref=e635]:
+                - link "Soldes" [ref=e636] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/bon-plan-promo/soldes/
+              - listitem [ref=e637]:
+                - link "Sosh reprise" [ref=e638] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/bon-plan-promo/reprise-telephone/
+              - listitem [ref=e639]:
+                - link "Paiement sur facture" [ref=e640] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/info/paiement-sur-facture-sosh/
+          - listitem [ref=e641]:
+            - heading "Espace client" [level=3] [ref=e642]:
+              - strong [ref=e643]: Espace client
+            - list [ref=e644]:
+              - listitem [ref=e645]:
+                - link "Vos contrats" [ref=e646] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/espace-client-accueil
+              - listitem [ref=e647]:
+                - link "Offre et options" [ref=e648] [cursor=pointer]:
+                  - /url: https://espace-client.orange.fr/offre-options/
+              - listitem [ref=e649]:
+                - link "Suivi conso" [ref=e650] [cursor=pointer]:
+                  - /url: https://espace-client.orange.fr/conso
+              - listitem [ref=e651]:
+                - link "Factures" [ref=e652] [cursor=pointer]:
+                  - /url: https://espace-client.orange.fr/factures-paiement/
+              - listitem [ref=e653]:
+                - link "Equipements" [ref=e654] [cursor=pointer]:
+                  - /url: https://espace-client.orange.fr/equipements/
+              - listitem [ref=e655]:
+                - link "Résiliation" [ref=e656] [cursor=pointer]:
+                  - /url: https://espace-client.orange.fr/contrat/resiliation/accueil
+          - listitem [ref=e657]:
+            - heading "Communauté" [level=3] [ref=e658]:
+              - strong [ref=e659]: Communauté
+            - list [ref=e660]:
+              - listitem [ref=e661]:
+                - link "Rejoignez-nous" [ref=e662] [cursor=pointer]:
+                  - /url: https://communaute.sosh.fr/
+                  - text: Home
+              - listitem [ref=e663]:
+                - link "Les News" [ref=e664] [cursor=pointer]:
+                  - /url: https://communaute.sosh.fr/t5/News/bg-p/Bienvenue
+              - listitem [ref=e665]:
+                - link "Forum d'entraide" [ref=e666] [cursor=pointer]:
+                  - /url: https://communaute.sosh.fr/t5/custom/page/page-id/forum-sosh
+              - listitem [ref=e667]:
+                - link "Vos idées" [ref=e668] [cursor=pointer]:
+                  - /url: https://communaute.sosh.fr/t5/Vos-Id%C3%A9es/idb-p/Idees
+          - listitem [ref=e669]:
+            - heading "Moments de vie" [level=3] [ref=e670]:
+              - strong [ref=e671]: Moments de vie
+            - list [ref=e672]:
+              - listitem [ref=e673]:
+                - link "Déménagement de votre ligne" [ref=e674] [cursor=pointer]:
+                  - /url: https://shop.sosh.fr/demenagement
+                  - text: Déménagement
+              - listitem [ref=e675]:
+                - link "Sosh à l'international" [ref=e676] [cursor=pointer]:
+                  - /url: https://www.sosh.fr/international
+                  - text: Voyage
+              - listitem [ref=e677]:
+                - link "Séparation" [ref=e678] [cursor=pointer]:
+                  - /url: https://espace-client.orange.fr/compte/etat-civil
+              - listitem [ref=e679]:
+                - link "Etat civil" [ref=e680] [cursor=pointer]:
+                  - /url: https://espace-client.orange.fr/compte/etat-civil
+                  - text: Changement d'identité
+              - listitem [ref=e681]:
+                - link "Décès" [ref=e682] [cursor=pointer]:
+                  - /url: https://espace-client.orange.fr/contrat/reprise-resiliation-offre-deces?SRC=SEO
+  - contentinfo [ref=e683]:
+    - generic [ref=e685]:
+      - heading "Mentions légales" [level=2]
+      - generic [ref=e686]:
+        - link "Informations légales" [ref=e687] [cursor=pointer]:
+          - /url: https://www.sosh.fr/mentions-legales
+        - link "Plan de site" [ref=e688] [cursor=pointer]:
+          - /url: https://shop.sosh.fr/infos-conseils/plan-site
+        - link "Données personnelles" [ref=e689] [cursor=pointer]:
+          - /url: https://www.sosh.fr/donnees-personnelles
+        - 'link "Accessibilité : non conforme" [ref=e690] [cursor=pointer]':
+          - /url: https://www.orange.fr/accessibilite?url=www.sosh.fr
+        - button "Gestion cookies" [ref=e691] [cursor=pointer]
+        - link "Politique des cookies" [ref=e692] [cursor=pointer]:
+          - /url: https://www.sosh.fr/politique-des-cookies
+        - link "Aide et contact" [ref=e693] [cursor=pointer]:
+          - /url: https://assistance.sosh.fr/
+        - link "Signaler un contenu" [ref=e694] [cursor=pointer]:
+          - /url: https://www.internet-signalement.gouv.fr/PharosS1/
+        - link "Documentations et tarifs" [ref=e695] [cursor=pointer]:
+          - /url: https://www.sosh.fr/info/tarifs-contrats/
+        - generic [ref=e696]:
+          - link "En savoir plus sur le réseau" [ref=e697] [cursor=pointer]:
+            - /url: https://www.sosh.fr/reseaux
+          - link "Orange" [ref=e698] [cursor=pointer]:
+            - /url: https://www.orange.fr/portail
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { assertNobrokenLinks, assertWebVitals } from '@org/playwright-monitor';
+  3  | 
+  4  | test('has title', async ({ page }) => {
+  5  |   await page.goto('/', { waitUntil: 'networkidle' });
+  6  |   expect(await page.locator('h1').innerText()).toContain('Sosh');
+  7  | });
+  8  | 
+  9  | test('web vitals', async ({ page }) => {
+> 10 |   await assertWebVitals(page, '/', {
+     |   ^ Error: CLS 0.1809 (max 0.1)
+  11 |     ttfb: 800,
+  12 |     firstContentfulPaint: 1800,
+  13 |     domContentLoaded: 2000,
+  14 |     totalBlockingTime: 200,
+  15 |   });
+  16 | });
+  17 | 
+  18 | // test('linkchecker - all links return 2xx or 3xx', async ({ page, request }) => {
+  19 | //   await assertNobrokenLinks(page, request, '/', {
+  20 | //     skipHosts: [],
+  21 | //   });
+  22 | // });
+  23 | 
+```

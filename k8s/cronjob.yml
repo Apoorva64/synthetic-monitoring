@@ -1,0 +1,56 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: synthetic-monitoring
+  namespace: monitoring
+spec:
+  # Run every 5 minutes — adjust to your SLA
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid        # skip if a previous run is still going
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      # Fail fast — do not retry the pod on failure (metrics already pushed)
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+
+          volumes:
+            - name: reports
+              emptyDir: {}
+
+          # ── Step 1: run Playwright tests ────────────────────────────────
+          # Runs first; the exporter (main container) starts only after this
+          # init container exits successfully.
+          initContainers:
+            - name: playwright
+              image: your-registry/sampleapp-e2e:latest   # <── replace
+              env:
+                - name: BASE_URL
+                  value: "https://sosh.fr"                # <── replace
+                - name: PW_TEST_CONNECT_WS_ENDPOINT
+                  value: "ws://browserless:3000/chromium/playwright"  # <── replace
+                - name: PLAYWRIGHT_HTML_OPEN
+                  value: "never"
+              volumeMounts:
+                - name: reports
+                  mountPath: /app/results   # Playwright writes results.json here
+              # Override the working directory so results.json lands in the volume
+              workingDir: /app/results
+
+          # ── Step 2: export metrics to LGTM ─────────────────────────────
+          containers:
+            - name: lgtm-exporter
+              image: your-registry/lgtm-exporter:latest   # <── replace
+              env:
+                - name: PLAYWRIGHT_JSON_REPORT
+                  value: "/reports/results.json"
+                - name: LGTM_ENDPOINT
+                  value: "http://lgtm.monitoring.svc.cluster.local:4318"  # <── replace
+                - name: LABELS
+                  value: '{"env":"production","app":"sosh-fr"}'
+              volumeMounts:
+                - name: reports
+                  mountPath: /reports

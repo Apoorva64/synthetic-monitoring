@@ -1,0 +1,16 @@
+{
+  "name": "@org/sampleapp-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "dependencies": {
+    "@org/playwright-monitor": "file:./vendor/org-playwright-monitor-0.0.1.tgz"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "typescript": "~5.9.2"
+  }
+}
